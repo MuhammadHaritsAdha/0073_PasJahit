@@ -63,66 +63,61 @@ Proyek akhir mata kuliah **Pengembangan Aplikasi Mobile 2026**.
 
 ### Minggu 4 (3 – 9 Desember 2026)
 **Inisialisasi Repositori & Structure Setup:**
-- Inisialisasi proyek Android Studio, repositori Git, `.gitignore`, gradle configuration, serta kerangka dasar MainActivity Jetpack Compose.
-- **Commit:**
-  - `a52073a` - `feat: add MainActivity with Jetpack Compose setup`
-  - `b40e8cc` - `Initialize README with project details and features`
-  - `6926222` - `chore: add gitignore and project configuration`
-  - `f15535e` - `chore: add test and android test scaffolding`
-  - `55c25ee` - `chore(deps): update build.gradle.kts and AndroidManifest.xml for dependencies and internet permission`
-  - `f03859e` - `res(strings): add string resources for UI texts, validation, and status labels`
-  - `05c8da3` - `res(dimens): create dimens.xml with standard spacings, paddings, and font sizes`
-  - `2b26cc5` - `style(theme): update Warm Minimalist atelier color scheme and typography`
+- Menginisialisasi MainActivity dan setup dasar Jetpack Compose (`a52073a`).
+- Membuat dokumentasi awal `README.md` rincian proyek (`b40e8cc`).
+- Menambahkan konfigurasi proyek dan file `.gitignore` (`6926222`).
+- Menambahkan struktur pengujian unit test dan android test (`f15535e`).
+- Memperbarui dependensi `build.gradle.kts` dan izin internet di `AndroidManifest.xml` (`55c25ee`).
+- Menambahkan sumber daya string (`strings.xml`) untuk teks UI, validasi, dan label status (`f03859e`).
+- Menambahkan sumber daya dimensi (`dimens.xml`) untuk ukuran padding, spacing, dan font (`05c8da3`).
+- Mengonfigurasi skema warna *Warm Minimalist* dan tipografi tema aplikasi (`2b26cc5`).
 
 ### Minggu 5 (10 – 16 Desember 2026)
 **Persiapan Arsitektur Data, Sesi DataStore, & Layer Network API:**
-- Integrasi backend API Vercel (`https://0073pasjahitpws.vercel.app/api/`), penyimpanan sesi DataStore `SessionManager`, `AuthInterceptor`, dan `TokenAuthenticator` untuk auto-refresh token JWT 401.
-- **Commit:**
-  - `f7d6881` - `feat(data): implement SessionManager for token and user session persistence`
-  - `3f8e864` - `feat(network): implement AuthInterceptor for automatic Bearer token insertion`
-  - `b40e8cc` - `feat(network): implement TokenAuthenticator for 401 token refresh flow`
-  - `ec95f1c` - `feat(network): implement ApiClient configuration with OkHttp logging and authenticators`
-  - `097c0c4` - `feat(network): define REST API endpoints in ApiService interface`
-  - `816be6c` - `feat(auth): define DTO models for authentication requests and responses`
-  - `d607d53` - `feat(auth): implement AuthRepository for login, register, and logout calls`
-  - `aff9e8b` - `feat(auth): implement AuthViewModel for authentication UI state management`
+- Mengimplementasikan `SessionManager` untuk penyimpanan sesi dan token JWT via DataStore (`f7d6881`).
+- Mengimplementasikan `AuthInterceptor` untuk penyisipan otomatis header Bearer token (`3f8e864`).
+- Mengimplementasikan `TokenAuthenticator` untuk penanganan auto-refresh token JWT 401 (`b40e37e`).
+- Konfigurasi `ApiClient` dengan OkHttp logging dan authenticator (`ec95f1c`).
+- Mendefinisikan antarmuka endpoint REST API pada `ApiService` (`097c0c4`).
+- Membuat model data DTO untuk request dan response autentikasi (`816be6c`).
+- Mengimplementasikan `AuthRepository` untuk fungsi login, register, dan logout (`d607d53`).
+- Mengimplementasikan `AuthViewModel` untuk manajemen state UI autentikasi (`aff9e8b`).
 
 ### Minggu 6 (17 – 26 Desember 2026)
 **Implementasi UI Reusable, Dashboard, & 5 Modul Utama CRUDS:**
-- Implementasi desain *Warm Minimalist Palette*, komponen reusable (`AtelierCard`, `StatusBadge`, `SearchFilterBar`, `QuickMenuCard`, `EmptyStateView`, `CommonComponents`), `LoginScreen`, `RegisterScreen`, `HomeScreen`, pola *Compact Card + ModalBottomSheet Detail*, serta seluruh 5 modul CRUDS lengkap beserta validasi form dan role-based guards.
-- **Commit Reusable UI & Dashboard:**
-  - `19350f4` - `ui(components): create AtelierCard with rounded corners and warm minimalist style`
-  - `667f827` - `ui(components): create StatusBadge component for order and fitting statuses`
-  - `dcea30e` - `ui(components): create SearchFilterBar pill-shaped search component`
-  - `610f655` - `ui(components): create QuickMenuCard component for dashboard modules`
-  - `7d0bf78` - `ui(components): create EmptyStateView component for empty data states`
-  - `c3080f2` - `ui(components): create LoadingIndicator, ErrorDialog, and ThousandSeparatorVisualTransformation`
-  - `fab23cb` - `ui(auth): implement LoginScreen and RegisterScreen composables with warm minimalist styling`
-  - `d45268a` - `ui(home): implement HomeScreen interactive dashboard with statistics and quick modules`
-- **Commit Modul Pelanggan (`/api/customers`):**
-  - `d97cc45` - `feat(customer): create Customer DTO models and CustomerRepository`
-  - `920bf1a` - `feat(customer): implement CustomerViewModel for managing customer state`
-  - `fa0633d` - `ui(customer): implement CustomerScreen with Compact Card and ModalBottomSheet detail`
-- **Commit Modul Katalog Model (`/api/garment-models`):**
-  - `32666c4` - `feat(catalog): create GarmentModel DTO models and GarmentModelRepository`
-  - `6afcd34` - `feat(catalog): implement GarmentModelViewModel for managing garment model catalog state`
-  - `9651b62` - `ui(catalog): implement CatalogScreen with Coil image support and category filter chips`
-- **Commit Modul Pesanan & Ukuran (`/api/orders`):**
-  - `e3eb052` - `feat(order): create Order DTO models and OrderRepository`
-  - `7fc23d2` - `feat(order): implement OrderViewModel for managing order and body measurements state`
-  - `8e9b139` - `ui(order): implement OrderScreen with DatePicker, Rupiah formatting, and body measurement validation`
-- **Commit Modul Jadwal Fitting (`/api/fittings`):**
-  - `db60f2e` - `feat(fitting): create Fitting DTO models and FittingRepository`
-  - `577a651` - `feat(fitting): implement FittingViewModel for managing fitting schedule state`
-  - `bbe1781` - `ui(fitting): implement FittingScreen with sequential Date-Time picker flow`
-- **Commit Modul Karyawan (`/api/users`):**
-  - `adf18d9` - `feat(user): create UserItem DTO models and UserRepository`
-  - `4b7f4fb` - `feat(user): implement UserViewModel for managing employee user accounts`
-  - `de02c04` - `ui(user): implement UserScreen with RoleBadge and self-deletion account protection`
-- **Commit Navigasi & Entry Point:**
-  - `c087103` - `feat(nav): define navigation routes in Screen and AppNavGraph`
-  - `05a0c90` - `feat(main): wire up AppNavGraph and AuthViewModel in MainActivity`
-  - `6cc30c4` - `docs: add walkthrough documentation for implementation stages`
+- **Komponen UI Reusable & Dashboard:**
+  - Membuat komponen `AtelierCard` dengan sudut membulat gaya *Warm Minimalist* (`19350f4`).
+  - Membuat komponen badge status `StatusBadge` untuk pesanan dan fitting (`667f827`).
+  - Membuat komponen `SearchFilterBar` berbentuk pill untuk pencarian data (`dcea30e`).
+  - Membuat komponen `QuickMenuCard` untuk kartu menu di dashboard (`610f655`).
+  - Membuat komponen `EmptyStateView` untuk tampilan data kosong (`7d0bf78`).
+  - Membuat komponen `LoadingIndicator`, `ErrorDialog`, dan `ThousandSeparatorVisualTransformation` (`c3080f2`).
+  - Mengimplementasikan UI `LoginScreen` dan `RegisterScreen` (`fab23cb`).
+  - Mengimplementasikan dashboard interaktif `HomeScreen` dengan kartu statistik dan menu utama (`d45268a`).
+- **Modul Pelanggan (`/api/customers`):**
+  - Membuat model data DTO dan `CustomerRepository` (`d97cc45`).
+  - Mengimplementasikan `CustomerViewModel` untuk manajemen state pelanggan (`920bf1a`).
+  - Mengimplementasikan `CustomerScreen` dengan tampilan compact card dan detail sheet (`fa0633d`).
+- **Modul Katalog Model (`/api/garment-models`):**
+  - Membuat model data DTO dan `GarmentModelRepository` (`32666c4`).
+  - Mengimplementasikan `GarmentModelViewModel` untuk manajemen state katalog model (`6afcd34`).
+  - Mengimplementasikan `CatalogScreen` dengan dukungan gambar Coil dan filter chip kategori (`9651b62`).
+- **Modul Pesanan & Ukuran (`/api/orders`):**
+  - Membuat model data DTO dan `OrderRepository` (`e3eb052`).
+  - Mengimplementasikan `OrderViewModel` untuk manajemen state pesanan dan ukuran tubuh (`7fc23d2`).
+  - Mengimplementasikan `OrderScreen` dengan DatePicker, pemformatan Rupiah, dan validasi ukuran desimal (`8e9b139`).
+- **Modul Jadwal Fitting (`/api/fittings`):**
+  - Membuat model data DTO dan `FittingRepository` (`db60f2e`).
+  - Mengimplementasikan `FittingViewModel` untuk manajemen state jadwal fitting (`577a651`).
+  - Mengimplementasikan `FittingScreen` dengan alur pemilih berurutan Date-Time picker (`bbe1781`).
+- **Modul Karyawan (`/api/users`):**
+  - Membuat model data DTO dan `UserRepository` (`adf18d9`).
+  - Mengimplementasikan `UserViewModel` untuk manajemen akun staf dan penjahit (`4b7f4fb`).
+  - Mengimplementasikan `UserScreen` dengan `RoleBadge` dan proteksi penghapusan akun sendiri (`de02c04`).
+- **Navigasi & Entry Point:**
+  - Mendefinisikan rute navigasi pada `Screen` dan `AppNavGraph` (`c087103`).
+  - Mengonfigurasi `AppNavGraph` dan `AuthViewModel` pada `MainActivity` (`05a0c90`).
+  - Menambahkan dokumentasi *walkthrough* untuk tahapan implementasi (`6cc30c4`).
 
 ### Minggu 7 (27 – 29 Desember 2026)
 **Rencana Rilis & Finalisasi:**
