@@ -1,0 +1,197 @@
+<resources>
+    <string name="app_name">PasJahit</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">PasJahit</string>
+    <string name="login_subtitle">Manajemen Usaha Jahit</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Password</string>
+    <string name="email_icon_desc">Icon Email</string>
+    <string name="password_icon_desc">Icon Password</string>
+    <string name="toggle_password_desc">Ubah Tampilkan Password</string>
+    <string name="login_button">Masuk</string>
+    <string name="admin_notice">Akses akun dikelola oleh Admin</string>
+
+    <!-- Register Screen -->
+    <string name="register_title">Daftar PasJahit</string>
+    <string name="register_subtitle">Pendaftaran Akun Penjahit Baru</string>
+    <string name="name_label">Nama Lengkap</string>
+    <string name="name_icon_desc">Icon Nama</string>
+    <string name="register_role_info">*Role akun akan otomatis terdaftar sebagai Penjahit (tailor)</string>
+    <string name="register_button">Daftar</string>
+    <string name="have_account_prompt">Sudah punya akun? Masuk</string>
+
+    <!-- Home Screen & Dashboard -->
+    <string name="home_title">PasJahit</string>
+    <string name="greeting_prefix">Halo,</string>
+    <string name="profile_title">Profil Pengguna</string>
+    <string name="profile_name_format">Nama: %s</string>
+    <string name="profile_email_format">Email: %s</string>
+    <string name="profile_role_format">Role: %s</string>
+    <string name="unknown_value">Tidak diketahui</string>
+    <string name="logout_button">Keluar</string>
+    <string name="menu_section_title">Menu Utama</string>
+
+    <string name="stat_active_orders">Pesanan</string>
+    <string name="stat_ready_fitting">Fitting</string>
+    <string name="stat_total_customers">Pelanggan</string>
+
+    <string name="module_customers">Pelanggan</string>
+    <string name="module_catalog">Katalog Model</string>
+    <string name="module_orders">Pesanan</string>
+    <string name="module_fitting">Jadwal Fitting</string>
+    <string name="module_employees">Karyawan</string>
+    <string name="module_files">File Tersimpan</string>
+
+    <string name="module_customers_desc">Kelola data pelanggan</string>
+    <string name="module_catalog_desc">Galeri desain &amp; model</string>
+    <string name="module_orders_desc">Catat pesanan &amp; detail</string>
+    <string name="module_fitting_desc">Jadwal pas &amp; fitting</string>
+    <string name="module_employees_desc">Kelola akun staf &amp; penjahit</string>
+    <string name="module_files_desc">Catatan lokal .txt / .csv</string>
+
+    <string name="search_hint">Cari data…</string>
+    <string name="empty_state_title">Belum ada data tersedia</string>
+    <string name="empty_state_button">Tambah Data Baru</string>
+
+    <!-- Customer Screen -->
+    <string name="customer_screen_title">Pelanggan</string>
+    <string name="customer_add_title">Tambah Pelanggan</string>
+    <string name="customer_edit_title">Edit Pelanggan</string>
+    <string name="customer_name_label">Nama Pelanggan</string>
+    <string name="customer_phone_label">Nomor Telepon / HP</string>
+    <string name="customer_address_label">Alamat</string>
+    <string name="customer_save_button">Simpan</string>
+    <string name="customer_cancel_button">Batal</string>
+    <string name="customer_delete_confirm_title">Hapus Pelanggan</string>
+    <string name="customer_delete_confirm_message">Apakah Anda yakin ingin menghapus pelanggan ini?</string>
+    <string name="customer_delete_button">Hapus</string>
+    <string name="customer_error_name_required">Nama wajib diisi</string>
+    <string name="customer_error_phone_required">Nomor HP wajib diisi</string>
+    <string name="customer_error_phone_invalid">Nomor HP harus berupa angka (10-15 digit)</string>
+    <string name="retry_button">Coba Lagi</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Hapus</string>
+    <string name="customer_empty_title">Belum ada data pelanggan</string>
+    <string name="error_name_min">Nama minimal 2 karakter (hanya huruf)</string>
+
+    <!-- Catalog Screen -->
+    <string name="catalog_screen_title">Katalog Model</string>
+    <string name="catalog_add_title">Tambah Model Pakaian</string>
+    <string name="catalog_edit_title">Edit Model Pakaian</string>
+    <string name="catalog_name_label">Nama Model</string>
+    <string name="catalog_category_label">Kategori</string>
+    <string name="catalog_price_label">Harga Dasar (Rp)</string>
+    <string name="catalog_desc_label">Deskripsi</string>
+    <string name="catalog_image_url_label">URL Gambar</string>
+    <string name="catalog_delete_confirm_title">Hapus Model</string>
+    <string name="catalog_delete_confirm_message">Apakah Anda yakin ingin menghapus model pakaian ini?</string>
+    <string name="catalog_empty_title">Belum ada katalog model</string>
+    <string name="cat_all">Semua</string>
+    <string name="cat_atasan">Atasan</string>
+    <string name="cat_bawahan">Bawahan</string>
+    <string name="cat_terusan">Terusan/Gamis</string>
+    <string name="cat_jas">Jas/Blazer</string>
+    <string name="cat_lainnya">Lainnya</string>
+
+    <!-- Order Screen -->
+    <string name="order_screen_title">Pesanan</string>
+    <string name="order_add_title">Tambah Pesanan</string>
+    <string name="order_edit_title">Edit Pesanan</string>
+    <string name="order_customer_label">ID / Nama Pelanggan</string>
+    <string name="order_model_label">ID / Nama Model</string>
+    <string name="order_chest_label">Lingkar Dada (LD) cm</string>
+    <string name="order_waist_label">Lingkar Pinggang (LP) cm</string>
+    <string name="order_hip_label">Lingkar Panggul cm</string>
+    <string name="order_shoulder_label">Lebar Bahu cm</string>
+    <string name="order_length_label">Panjang Baju cm</string>
+    <string name="order_price_label">Harga Total (Rp)</string>
+    <string name="order_duedate_label">Target Selesai (YYYY-MM-DD)</string>
+    <string name="order_status_label">Status Pesanan</string>
+    <string name="order_notes_label">Catatan Pesanan</string>
+    <string name="order_delete_confirm_title">Hapus Pesanan</string>
+    <string name="order_delete_confirm_message">Apakah Anda yakin ingin menghapus pesanan ini?</string>
+    <string name="order_empty_title">Belum ada data pesanan</string>
+    <string name="order_error_fields">Lengkapi data pesanan &amp; ukuran tubuh dengan benar</string>
+    <string name="order_error_price">Harga tidak valid</string>
+    <string name="error_measurement_positive">Nilai harus berupa angka &gt; 0</string>
+
+    <!-- Fitting Screen -->
+    <string name="fitting_screen_title">Jadwal Fitting</string>
+    <string name="fitting_add_title">Tambah Jadwal Fitting</string>
+    <string name="fitting_edit_title">Edit Jadwal Fitting</string>
+    <string name="fitting_order_label">ID Pesanan Terkait</string>
+    <string name="fitting_date_label">Tanggal &amp; Jam Fitting</string>
+    <string name="fitting_status_label">Status Fitting</string>
+    <string name="fitting_notes_label">Catatan Hasil Fitting</string>
+    <string name="fitting_delete_confirm_title">Hapus Jadwal Fitting</string>
+    <string name="fitting_delete_confirm_message">Apakah Anda yakin ingin menghapus jadwal fitting ini?</string>
+    <string name="fitting_empty_title">Belum ada jadwal fitting</string>
+    <string name="fitting_error_fields">Lengkapi data jadwal fitting dengan benar</string>
+    <string name="label_select_order">Pilih Pesanan</string>
+    <string name="label_select_datetime">Pilih Tanggal &amp; Jam</string>
+    <string name="label_order_info">Pesanan Terkait</string>
+    <string name="button_next">Lanjut</string>
+
+    <!-- User / Employee Screen -->
+    <string name="user_screen_title">Karyawan</string>
+    <string name="user_add_title">Tambah Karyawan</string>
+    <string name="user_edit_title">Edit Karyawan</string>
+    <string name="user_name_label">Nama Lengkap</string>
+    <string name="user_email_label">Email</string>
+    <string name="user_password_label">Password</string>
+    <string name="user_role_label">Role</string>
+    <string name="user_delete_confirm_title">Hapus Karyawan</string>
+    <string name="user_delete_confirm_message">Apakah Anda yakin ingin menghapus akun karyawan ini?</string>
+    <string name="user_empty_title">Belum ada data karyawan</string>
+    <string name="error_email_invalid">Format email tidak valid</string>
+    <string name="error_password_min">Password minimal 6 karakter</string>
+    <string name="detail_title_user">Detail Karyawan</string>
+    <string name="label_current_user">(Anda)</string>
+
+    <!-- Detail Sheets -->
+    <string name="detail_title_order">Detail Pesanan</string>
+    <string name="detail_title_customer">Detail Pelanggan</string>
+    <string name="detail_title_catalog">Detail Model Pakaian</string>
+    <string name="detail_title_fitting">Detail Jadwal Fitting</string>
+    <string name="label_chest">LD</string>
+    <string name="label_waist">LP</string>
+    <string name="label_hip">Panggul</string>
+    <string name="label_shoulder">Bahu</string>
+    <string name="label_length">P. Baju</string>
+    <string name="label_duedate">Target Selesai</string>
+    <string name="label_fitting_date">Waktu Fitting</string>
+    <string name="label_notes">Catatan</string>
+    <string name="label_address">Alamat</string>
+    <string name="label_phone">No. Telepon</string>
+    <string name="label_price">Harga</string>
+    <string name="close_button">Tutup</string>
+
+    <!-- Currency & Validation Strings -->
+    <string name="currency_prefix">Rp </string>
+    <string name="error_min_price">Harga minimal Rp 1.000 dan tidak boleh 0</string>
+    <string name="error_phone_digits">Nomor telepon harus berupa angka (10–15 digit)</string>
+
+    <!-- Status Badges -->
+    <string name="status_antrian">ANTRIAN</string>
+    <string name="status_dipotong">DIPOTONG</string>
+    <string name="status_dijahit">DIJAHIT</string>
+    <string name="status_siap_fitting">SIAP FITTING</string>
+    <string name="status_selesai">SELESAI</string>
+    <string name="status_terjadwal">TERJADWAL</string>
+    <string name="status_dibatalkan">DIBATALKAN</string>
+
+    <!-- Common / Dialogs -->
+    <string name="error_dialog_title">Kesalahan</string>
+    <string name="error_default_message">Terjadi kesalahan</string>
+    <string name="dialog_ok">OK</string>
+
+    <!-- Validation & Error Messages -->
+    <string name="error_empty_email_password">Email dan password tidak boleh kosong</string>
+    <string name="error_empty_fields">Semua field wajib diisi</string>
+    <string name="login_success_default">Login berhasil</string>
+    <string name="register_success_default">Registrasi berhasil</string>
+    <string name="login_error_default">Terjadi kesalahan saat login</string>
+    <string name="register_error_default">Terjadi kesalahan saat registrasi</string>
+    <string name="empty_response_body">Response body kosong</string>
+</resources>
