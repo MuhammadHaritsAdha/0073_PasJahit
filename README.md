@@ -37,7 +37,7 @@ Proyek akhir mata kuliah **Pengembangan Aplikasi Mobile 2026**.
 | Manajemen Pesanan dan Ukuran Tubuh | ✅ | CRUDS `/api/orders`, DatePicker target selesai, format harga Rupiah min Rp 1.000, dropdown status, validasi 5 ukuran tubuh desimal > 0, UUID disembunyikan, compact card + detail sheet |
 | Manajemen Jadwal Fitting | ✅ | CRUDS `/api/fittings`, DatePicker -> TimePicker berurutan, dropdown status, order_id disembunyikan saat edit, compact card + detail sheet |
 | Manajemen Karyawan | ✅ | CRUDS `/api/users` khusus admin, RoleBadge ADMIN/TAILOR, proteksi akun sendiri yang sedang login, compact card + detail sheet |
-| Ekspor dan Baca File Lokal | ⬜ | Belum dimulai *(rencana berikutnya)* |
+| Ekspor dan Baca File Lokal | ✅ | Ekspor nota single &amp; rekap pesanan ke .txt/.csv (`Dispatchers.IO`), UTF-8, quote escape, viewer modal sheet (monospace .txt &amp; tabel .csv) dengan konfirmasi hapus |
 
 > *Tabel ini diperbarui setiap minggu.*
 
@@ -120,8 +120,10 @@ Proyek akhir mata kuliah **Pengembangan Aplikasi Mobile 2026**.
   - Menambahkan dokumentasi *walkthrough* untuk tahapan implementasi (`6cc30c4`).
 
 ### Minggu 7 (27 – 29 Desember 2026)
-**Rencana Rilis & Finalisasi:**
-- Implementasi fitur **File Tersimpan (`.txt` / `.csv`)**, menghubungkan counter statistik riil di dashboard `HomeScreen`, pengujian akhir (unit test & manual test), dan pengumpulan proyek.
+**Implementasi Ekspor & Baca File Lokal (`.txt` & `.csv`) & Finalisasi:**
+- Mengimplementasikan `LocalFileRepository` dan `LocalFileViewModel` dengan `Dispatchers.IO` untuk ekspor nota single & rekap pesanan.
+- Mengimplementasikan `SavedFilesScreen` dengan viewer file modal sheet (monospace untuk `.txt` & tabel interaktif untuk `.csv`).
+- Mengintegrasikan tombol ekspor nota & rekap di `OrderScreen` dengan notifikasi Snackbar sukses.
 
 ---
 
@@ -132,7 +134,7 @@ Proyek akhir mata kuliah **Pengembangan Aplikasi Mobile 2026**.
 - **Arsitektur**: MVVM (Model-View-ViewModel) + Repository
 - **Navigasi**: Navigation Compose
 - **Network**: Retrofit2 + Gson + OkHttp3 Logging Interceptor & Authenticator
-- **Storage**: DataStore Preferences (Session token)
+- **Storage**: DataStore Preferences (Session token) & Local Storage (`context.filesDir/exports`)
 - **Image Loading**: Coil Compose
 
 ---
