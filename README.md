@@ -119,15 +119,32 @@ Proyek akhir mata kuliah **Pengembangan Aplikasi Mobile 2026**.
   - Mengonfigurasi `AppNavGraph` dan `AuthViewModel` pada `MainActivity` (`05a0c90`).
   - Menambahkan dokumentasi *walkthrough* untuk tahapan implementasi (`6cc30c4`).
 
-### Minggu 7 (27 – 29 Desember 2026)
-**Implementasi Ekspor & Baca File Lokal (`.txt` & `.csv`) & Finalisasi:**
-- Mengimplementasikan `LocalFileRepository` dan `LocalFileViewModel` dengan `Dispatchers.IO` untuk ekspor nota single & rekap pesanan.
-- Mengimplementasikan `SavedFilesScreen` dengan viewer file modal sheet (monospace untuk `.txt` & tabel interaktif untuk `.csv`).
-- Mengintegrasikan tombol ekspor nota & rekap di `OrderScreen` dengan notifikasi Snackbar sukses.
+### Minggu 7 (27 – 30 Desember 2026)
+**Implementasi Ekspor/Baca File Lokal, Penyempurnaan Navigasi, & Pengumpulan:**
+- Menyesuaikan batas baca file lokal 1 MB (`REQ-44`) dan merapikan tampilan `SavedFilesScreen` (`1a792f3`).
+- Memperbaiki label dropdown pilih pesanan dengan resolusi nama pelanggan dan model pakaian asli di `FittingScreen` (`81d79fd`).
+- Menambahkan komponen `PasJahitBottomBar` Material 3 dan mendukung badge status fitting `TERJADWAL`/`DIBATALKAN` pada `StatusBadge` (`a1e5278`).
+- Menambahkan layar `ProfileScreen` (Profil & Bantuan), `HomeViewModel` statistik riil, section Jadwal Fitting Terdekat, dan integrasi Bottom Navigation (`258b6cf`).
+- Merapikan 2 baris tombol & notifikasi Toast/Snackbar ekspor nota di `OrderScreen`, memperbaiki double inset `TopAppBar`, dan menambahkan validasi konfirmasi password di `UserScreen` (`c3f54ae`).
 
 ---
 
-## 4. Arsitektur & Teknologi
+## 4. Catatan Penyesuaian Implementasi (vs SRS v0.4)
+
+Karena dokumen SRS v0.4 telah berstatus final, beberapa penyesuaian teknis yang dilakukan selama tahap implementasi dan *deployment* dicatat di sini:
+
+| Aspek | Rancangan Awal (SRS v0.4) | Implementasi Akhir | Alasan Teknis |
+| :--- | :--- | :--- | :--- |
+| **Deployment Backend** | HTTP lokal | **Vercel (HTTPS)** (`https://0073pasjahitpws.vercel.app`) | Memungkinkan aplikasi Android mengakses API dengan aman tanpa bergantung pada IP lokal laptop. |
+| **Ukuran Tubuh (`orders`)** | 1 kolom `measurements` (`JSONB`) | 5 kolom tetap (`chest`, `waist`, `hip`, `shoulder`, `length`) | Mempermudah validasi numerik (`> 0`), konsistensi *query*, dan ekspor tabel `.csv`. |
+| **Atribut `orders`** | `created_by`, `order_date`, status `MENUNGGU` | `user_id`, `due_date`, status `ANTRIAN–SELESAI`, tambahan `notes` | Memperjelas alur pengerjaan jahitan hingga tahap `SIAP_FITTING` dan target selesai pesanan. |
+| **Kategori `garment_models`** | 3 kategori (`ATASAN`, `BAWAHAN`, `TERUSAN`) | 5 kategori (`Atasan`, `Bawahan`, `Terusan/Gamis`, `Jas/Blazer`, `Lainnya`) + `base_price` | Memperluas cakupan model jahitan dan menyediakan referensi harga dasar otomatis. |
+| **Tabel `fittings`** | Kolom `fitting_number` (1–3) & `fitting_notes` | Batas maks. 3x fitting divalidasi di backend, kolom catatan `notes` | Menjaga fleksibilitas penjadwalan sambil tetap membatasi maksimal 3 sesi fitting per pesanan. |
+| **Validasi No. HP (`customers`)** | 9–15 digit | 10–15 digit | Menyesuaikan standar panjang nomor telepon/WhatsApp aktif di Indonesia. |
+
+---
+
+## 5. Arsitektur & Teknologi
 
 - **Bahasa**: Kotlin
 - **UI Toolkit**: Jetpack Compose dengan Material 3
