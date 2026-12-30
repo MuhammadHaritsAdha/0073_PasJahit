@@ -23,11 +23,13 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -73,6 +75,7 @@ import com.example.pasjahit.ui.components.LoadingIndicator
 import com.example.pasjahit.ui.components.SearchFilterBar
 import com.example.pasjahit.ui.components.StatusBadge
 import com.example.pasjahit.ui.components.ThousandSeparatorVisualTransformation
+import com.example.pasjahit.ui.viewmodel.LocalFileViewModel
 import com.example.pasjahit.ui.viewmodel.OrderViewModel
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -110,6 +113,7 @@ fun convertMillisToDisplayDate(millis: Long): String {
 @Composable
 fun OrderScreen(
     viewModel: OrderViewModel,
+    localFileViewModel: LocalFileViewModel,
     userRole: String?,
     onBack: () -> Unit
 ) {
@@ -125,6 +129,9 @@ fun OrderScreen(
     val selectedOrder by viewModel.selectedOrder.collectAsState()
     val deleteTargetOrder by viewModel.deleteTargetOrder.collectAsState()
 
+    val fileSuccessMsg by localFileViewModel.successMessage.collectAsState()
+    val fileErrorMsg by localFileViewModel.errorMessage.collectAsState()
+
     val isAdmin = userRole?.lowercase() == "admin"
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -133,7 +140,7 @@ fun OrderScreen(
 
     val statuses = listOf("Semua", "ANTRIAN", "DIPOTONG", "DIJAHIT", "SIAP_FITTING", "SELESAI")
 
-    LaunchedEffect(errorMessage, successMessage) {
+    LaunchedEffect(errorMessage, successMessage, fileSuccessMsg, fileErrorMsg) {
         errorMessage?.let {
             snackbarHostState.showSnackbar(it)
             viewModel.clearMessages()
@@ -141,6 +148,14 @@ fun OrderScreen(
         successMessage?.let {
             snackbarHostState.showSnackbar(it)
             viewModel.clearMessages()
+        }
+        fileSuccessMsg?.let {
+            snackbarHostState.showSnackbar(it)
+            localFileViewModel.clearMessages()
+        }
+        fileErrorMsg?.let {
+            snackbarHostState.showSnackbar(it)
+            localFileViewModel.clearMessages()
         }
     }
 
@@ -154,6 +169,36 @@ fun OrderScreen(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.dialog_ok)
                         )
+                    }
+                },
+                actions = {
+                    var showExportMenu by remember { mutableStateOf(false) }
+                    Box {
+                        IconButton(onClick = { showExportMenu = true }) {
+                            Icon(
+                                imageVector = Icons.Default.FileDownload,
+                                contentDescription = stringResource(R.string.action_export_recap)
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = showExportMenu,
+                            onDismissRequest = { showExportMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.action_export_recap) + " (.txt)") },
+                                onClick = {
+                                    showExportMenu = false
+                                    localFileViewModel.exportOrdersRecap(orders, customers, garmentModels, formatCsv = false)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.action_export_recap) + " (.csv)") },
+                                onClick = {
+                                    showExportMenu = false
+                                    localFileViewModel.exportOrdersRecap(orders, customers, garmentModels, formatCsv = true)
+                                }
+                            )
+                        }
                     }
                 }
             )
@@ -319,36 +364,66 @@ fun OrderScreen(
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
+                            horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Button(
-                                onClick = {
-                                    val o = detailOrder
-                                    detailOrder = null
-                                    if (o != null) viewModel.openEditDialog(o)
+                            var showNotaMenu by remember { mutableStateOf(false) }
+                            Box {
+                                Button(onClick = { showNotaMenu = true }) {
+                                    Icon(imageVector = Icons.Default.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
+                                    Text(stringResource(R.string.action_export_nota))
                                 }
-                            ) {
-                                Icon(imageVector = Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
-                                Text(stringResource(R.string.action_edit))
+                                DropdownMenu(
+                                    expanded = showNotaMenu,
+                                    onDismissRequest = { showNotaMenu = false }
+                                ) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.export_txt)) },
+                                        onClick = {
+                                            showNotaMenu = false
+                                            localFileViewModel.exportOrderNota(ord, customerName, modelName, formatCsv = false)
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.export_csv)) },
+                                        onClick = {
+                                            showNotaMenu = false
+                                            localFileViewModel.exportOrderNota(ord, customerName, modelName, formatCsv = true)
+                                        }
+                                    )
+                                }
                             }
 
-                            if (isAdmin) {
-                                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_medium)))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
                                 Button(
                                     onClick = {
                                         val o = detailOrder
                                         detailOrder = null
-                                        if (o != null) viewModel.openDeleteConfirm(o)
-                                    },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.error
-                                    )
+                                        if (o != null) viewModel.openEditDialog(o)
+                                    }
                                 ) {
-                                    Icon(imageVector = Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Icon(imageVector = Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
-                                    Text(stringResource(R.string.action_delete))
+                                    Text(stringResource(R.string.action_edit))
+                                }
+
+                                if (isAdmin) {
+                                    Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_medium)))
+                                    Button(
+                                        onClick = {
+                                            val o = detailOrder
+                                            detailOrder = null
+                                            if (o != null) viewModel.openDeleteConfirm(o)
+                                        },
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = MaterialTheme.colorScheme.error
+                                        )
+                                    ) {
+                                        Icon(imageVector = Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
+                                        Text(stringResource(R.string.action_delete))
+                                    }
                                 }
                             }
                         }
@@ -515,7 +590,7 @@ fun OrderFormDialog(
     var shoulder by remember { mutableStateOf(order?.shoulder?.toString() ?: "") }
     var length by remember { mutableStateOf(order?.length?.toString() ?: "") }
     var priceDigits by remember { mutableStateOf(order?.price?.toLong()?.toString() ?: "") }
-    
+
     var dueDateIso by remember { mutableStateOf(order?.dueDate ?: "") }
     var dueDateDisplay by remember { mutableStateOf(convertOrderDateToDisplay(order?.dueDate)) }
     var showDatePicker by remember { mutableStateOf(false) }
