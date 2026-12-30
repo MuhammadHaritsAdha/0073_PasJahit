@@ -1,5 +1,7 @@
 package com.example.pasjahit.ui.screen
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,17 +24,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Divider
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -43,10 +49,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -73,6 +82,7 @@ fun formatFileDate(epochMillis: Long): String {
 @Composable
 fun SavedFilesScreen(
     viewModel: LocalFileViewModel,
+    onNavigateToOrders: () -> Unit,
     onBack: () -> Unit
 ) {
     val files by viewModel.files.collectAsState()
@@ -84,8 +94,16 @@ fun SavedFilesScreen(
     val successMessage by viewModel.successMessage.collectAsState()
     val deleteTargetFile by viewModel.deleteTargetFile.collectAsState()
 
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val sheetState = rememberModalBottomSheetState()
+    var showFabMenu by remember { mutableStateOf(false) }
+
+    val filePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        uri?.let { viewModel.importFileFromUri(it, context) }
+    }
 
     LaunchedEffect(errorMessage, successMessage) {
         errorMessage?.let {
@@ -109,8 +127,39 @@ fun SavedFilesScreen(
                             contentDescription = stringResource(R.string.dialog_ok)
                         )
                     }
-                }
+                },
+                windowInsets = WindowInsets(0.dp)
             )
+        },
+        floatingActionButton = {
+            Box {
+                FloatingActionButton(
+                    onClick = { showFabMenu = true },
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ) {
+                    Icon(imageVector = Icons.Default.Add, contentDescription = stringResource(R.string.action_import_file))
+                }
+                DropdownMenu(
+                    expanded = showFabMenu,
+                    onDismissRequest = { showFabMenu = false }
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_import_file)) },
+                        onClick = {
+                            showFabMenu = false
+                            filePickerLauncher.launch(arrayOf("text/plain", "text/csv", "application/vnd.ms-excel", "*/*"))
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_go_to_orders)) },
+                        onClick = {
+                            showFabMenu = false
+                            onNavigateToOrders()
+                        }
+                    )
+                }
+            }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
@@ -128,8 +177,8 @@ fun SavedFilesScreen(
                 if (files.isEmpty() && !isLoading) {
                     EmptyStateView(
                         title = stringResource(R.string.files_empty_title),
-                        buttonText = "",
-                        onActionClick = {},
+                        buttonText = stringResource(R.string.action_go_to_orders),
+                        onActionClick = onNavigateToOrders,
                         modifier = Modifier.weight(1f)
                     )
                 } else {
@@ -207,7 +256,7 @@ fun SavedFilesScreen(
                             }
                         }
 
-                        Divider()
+                        HorizontalDivider()
 
                         // Viewer Content
                         Box(
@@ -407,7 +456,7 @@ fun CsvTableView(rows: List<List<String>>) {
                     }
                 }
             }
-            Divider()
+            HorizontalDivider()
         }
     }
 }

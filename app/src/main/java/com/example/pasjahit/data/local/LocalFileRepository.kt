@@ -216,9 +216,9 @@ class LocalFileRepository(private val context: Context) {
             if (ext != "txt" && ext != "csv") {
                 return@withContext Result.failure(Exception("Format file tidak didukung (.txt / .csv sahaja)"))
             }
-            val maxSize = 2 * 1024 * 1024L // 2 MB
+            val maxSize = 1024 * 1024L // 1 MB (REQ-44)
             if (file.length() > maxSize) {
-                return@withContext Result.failure(Exception("Ukuran file melebihi batas maksimum 2 MB"))
+                return@withContext Result.failure(Exception("Ukuran file melebihi batas maksimum 1 MB"))
             }
             val text = file.readText(Charsets.UTF_8)
             Result.success(text)

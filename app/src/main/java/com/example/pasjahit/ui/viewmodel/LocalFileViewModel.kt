@@ -1,6 +1,9 @@
 package com.example.pasjahit.ui.viewmodel
 
 import android.app.Application
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pasjahit.data.local.LocalFileRepository
@@ -8,10 +11,13 @@ import com.example.pasjahit.data.model.Customer
 import com.example.pasjahit.data.model.GarmentModel
 import com.example.pasjahit.data.model.LocalFileItem
 import com.example.pasjahit.data.model.Order
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 class LocalFileViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = LocalFileRepository(application)
@@ -153,6 +159,70 @@ class LocalFileViewModel(application: Application) : AndroidViewModel(applicatio
                 }
             )
         }
+    }
+
+    fun importFileFromUri(uri: Uri, context: Context) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            withContext(Dispatchers.IO) {
+                try {
+                    val inputStream = context.contentResolver.openInputStream(uri)
+                    if (inputStream != null) {
+                        val originalName = getFileNameFromUri(context, uri) ?: "pasjahit_import_${System.currentTimeMillis()}.txt"
+                        val ext = originalName.substringAfterLast('.', "").lowercase()
+                        if (ext != "txt" && ext != "csv") {
+                            withContext(Dispatchers.Main) {
+                                _errorMessage.value = "Format file tidak didukung (.txt / .csv sahaja)"
+                                _isLoading.value = false
+                            }
+                            return@withContext
+                        }
+
+                        val exportDir = File(context.filesDir, "exports")
+                        if (!exportDir.exists()) {
+                            exportDir.mkdirs()
+                        }
+
+                        val destFile = File(exportDir, originalName)
+                        destFile.outputStream().use { output ->
+                            inputStream.copyTo(output)
+                        }
+
+                        withContext(Dispatchers.Main) {
+                            _successMessage.value = "Berhasil mengimpor: $originalName"
+                            loadFiles()
+                        }
+                    } else {
+                        withContext(Dispatchers.Main) {
+                            _errorMessage.value = "Gagal membuka file"
+                            _isLoading.value = false
+                        }
+                    }
+                } catch (e: Exception) {
+                    withContext(Dispatchers.Main) {
+                        _errorMessage.value = e.localizedMessage ?: "Gagal mengimpor file"
+                        _isLoading.value = false
+                    }
+                }
+            }
+        }
+    }
+
+    private fun getFileNameFromUri(context: Context, uri: Uri): String? {
+        var name: String? = null
+        if (uri.scheme == "content") {
+            val cursor = context.contentResolver.query(uri, null, null, null, null)
+            cursor?.use {
+                if (it.moveToFirst()) {
+                    val index = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (index >= 0) name = it.getString(index)
+                }
+            }
+        }
+        if (name == null) {
+            name = uri.path?.substringAfterLast('/')
+        }
+        return name
     }
 
     fun clearMessages() {
