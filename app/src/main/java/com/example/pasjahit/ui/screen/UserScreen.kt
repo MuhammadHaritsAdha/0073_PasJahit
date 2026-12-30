@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -140,7 +141,8 @@ fun UserScreen(
                             contentDescription = stringResource(R.string.dialog_ok)
                         )
                     }
-                }
+                },
+                windowInsets = WindowInsets(0.dp)
             )
         },
         floatingActionButton = {
@@ -399,7 +401,9 @@ fun UserFormDialog(
     var name by remember { mutableStateOf(user?.name ?: "") }
     var email by remember { mutableStateOf(user?.email ?: "") }
     var password by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
+    var confirmPasswordVisible by remember { mutableStateOf(false) }
     var role by remember { mutableStateOf(user?.role ?: "tailor") }
     var localError by remember { mutableStateOf<String?>(null) }
 
@@ -409,10 +413,12 @@ fun UserFormDialog(
     val errorNameMin = stringResource(R.string.error_name_min)
     val errorEmailInvalid = stringResource(R.string.error_email_invalid)
     val errorPasswordMin = stringResource(R.string.error_password_min)
+    val errorPasswordMismatch = stringResource(R.string.error_password_mismatch)
 
     val isNameError = name.isNotBlank() && name.length < 2
     val isEmailError = email.isNotBlank() && !Patterns.EMAIL_ADDRESS.matcher(email).matches()
     val isPasswordError = password.isNotBlank() && password.length < 6
+    val isConfirmPasswordError = !isEdit && confirmPassword.isNotBlank() && confirmPassword != password
 
     var expandedRoleDropdown by remember { mutableStateOf(false) }
     val rolesList = listOf("tailor", "admin")
@@ -477,6 +483,30 @@ fun UserFormDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
 
+                if (!isEdit) {
+                    OutlinedTextField(
+                        value = confirmPassword,
+                        onValueChange = { confirmPassword = it },
+                        label = { Text(stringResource(R.string.confirm_password_label)) },
+                        singleLine = true,
+                        visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        trailingIcon = {
+                            val image = if (confirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
+                            IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
+                                Icon(image, contentDescription = stringResource(R.string.toggle_password_desc))
+                            }
+                        },
+                        isError = isConfirmPasswordError,
+                        supportingText = {
+                            if (isConfirmPasswordError) {
+                                Text(text = errorPasswordMismatch, color = MaterialTheme.colorScheme.error)
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
                 ExposedDropdownMenuBox(
                     expanded = expandedRoleDropdown,
                     onExpandedChange = { expandedRoleDropdown = it }
@@ -531,6 +561,10 @@ fun UserFormDialog(
                         localError = errorPasswordMin
                         return@Button
                     }
+                    if (!isEdit && password != confirmPassword) {
+                        localError = errorPasswordMismatch
+                        return@Button
+                    }
                     if (isEdit && password.isNotBlank() && password.length < 6) {
                         localError = errorPasswordMin
                         return@Button
@@ -539,10 +573,10 @@ fun UserFormDialog(
                     if (!isEdit) {
                         onCreate(name, email, password, role)
                     } else {
-                        user.id?.let { onUpdate(it, name, email, password, role) }
+                        user?.id?.let { onUpdate(it, name, email, password, role) }
                     }
                 },
-                enabled = name.length >= 2 && Patterns.EMAIL_ADDRESS.matcher(email).matches() && (isEdit || password.length >= 6)
+                enabled = name.length >= 2 && Patterns.EMAIL_ADDRESS.matcher(email).matches() && (isEdit || (password.length >= 6 && password == confirmPassword))
             ) {
                 Text(stringResource(R.string.customer_save_button))
             }

@@ -1,5 +1,6 @@
 package com.example.pasjahit.ui.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,6 +42,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -58,6 +61,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -129,6 +133,7 @@ fun OrderScreen(
     val selectedOrder by viewModel.selectedOrder.collectAsState()
     val deleteTargetOrder by viewModel.deleteTargetOrder.collectAsState()
 
+    val context = LocalContext.current
     val fileSuccessMsg by localFileViewModel.successMessage.collectAsState()
     val fileErrorMsg by localFileViewModel.errorMessage.collectAsState()
 
@@ -140,7 +145,7 @@ fun OrderScreen(
 
     val statuses = listOf("Semua", "ANTRIAN", "DIPOTONG", "DIJAHIT", "SIAP_FITTING", "SELESAI")
 
-    LaunchedEffect(errorMessage, successMessage, fileSuccessMsg, fileErrorMsg) {
+    LaunchedEffect(errorMessage, successMessage) {
         errorMessage?.let {
             snackbarHostState.showSnackbar(it)
             viewModel.clearMessages()
@@ -149,12 +154,17 @@ fun OrderScreen(
             snackbarHostState.showSnackbar(it)
             viewModel.clearMessages()
         }
-        fileSuccessMsg?.let {
-            snackbarHostState.showSnackbar(it)
+    }
+
+    LaunchedEffect(fileSuccessMsg, fileErrorMsg) {
+        fileSuccessMsg?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+            snackbarHostState.showSnackbar(msg)
             localFileViewModel.clearMessages()
         }
-        fileErrorMsg?.let {
-            snackbarHostState.showSnackbar(it)
+        fileErrorMsg?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+            snackbarHostState.showSnackbar(msg)
             localFileViewModel.clearMessages()
         }
     }
@@ -200,7 +210,8 @@ fun OrderScreen(
                             )
                         }
                     }
-                }
+                },
+                windowInsets = WindowInsets(0.dp)
             )
         },
         floatingActionButton = {
@@ -360,73 +371,94 @@ fun OrderScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_medium)))
+                        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
 
+                        // Row 1: Ekspor Nota (Full Width OutlinedButton)
+                        var showNotaMenu by remember { mutableStateOf(false) }
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            OutlinedButton(
+                                onClick = { showNotaMenu = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.FileDownload,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_small)))
+                                Text(
+                                    text = stringResource(R.string.action_export_nota),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showNotaMenu,
+                                onDismissRequest = { showNotaMenu = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.export_txt)) },
+                                    onClick = {
+                                        showNotaMenu = false
+                                        localFileViewModel.exportOrderNota(ord, customerName, modelName, formatCsv = false)
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.export_csv)) },
+                                    onClick = {
+                                        showNotaMenu = false
+                                        localFileViewModel.exportOrderNota(ord, customerName, modelName, formatCsv = true)
+                                    }
+                                )
+                            }
+                        }
+
+                        // Row 2: Edit and Delete buttons
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            var showNotaMenu by remember { mutableStateOf(false) }
-                            Box {
-                                Button(onClick = { showNotaMenu = true }) {
-                                    Icon(imageVector = Icons.Default.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
-                                    Text(stringResource(R.string.action_export_nota))
-                                }
-                                DropdownMenu(
-                                    expanded = showNotaMenu,
-                                    onDismissRequest = { showNotaMenu = false }
-                                ) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.export_txt)) },
-                                        onClick = {
-                                            showNotaMenu = false
-                                            localFileViewModel.exportOrderNota(ord, customerName, modelName, formatCsv = false)
-                                        }
-                                    )
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.export_csv)) },
-                                        onClick = {
-                                            showNotaMenu = false
-                                            localFileViewModel.exportOrderNota(ord, customerName, modelName, formatCsv = true)
-                                        }
-                                    )
-                                }
+                            Button(
+                                onClick = {
+                                    val o = detailOrder
+                                    detailOrder = null
+                                    if (o != null) viewModel.openEditDialog(o)
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(imageVector = Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
+                                Text(
+                                    text = stringResource(R.string.action_edit),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
 
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (isAdmin) {
                                 Button(
                                     onClick = {
                                         val o = detailOrder
                                         detailOrder = null
-                                        if (o != null) viewModel.openEditDialog(o)
-                                    }
+                                        if (o != null) viewModel.openDeleteConfirm(o)
+                                    },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.error
+                                    ),
+                                    modifier = Modifier.weight(1f)
                                 ) {
-                                    Icon(imageVector = Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Icon(imageVector = Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
-                                    Text(stringResource(R.string.action_edit))
-                                }
-
-                                if (isAdmin) {
-                                    Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_medium)))
-                                    Button(
-                                        onClick = {
-                                            val o = detailOrder
-                                            detailOrder = null
-                                            if (o != null) viewModel.openDeleteConfirm(o)
-                                        },
-                                        colors = ButtonDefaults.buttonColors(
-                                            containerColor = MaterialTheme.colorScheme.error
-                                        )
-                                    ) {
-                                        Icon(imageVector = Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
-                                        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_extra_small)))
-                                        Text(stringResource(R.string.action_delete))
-                                    }
+                                    Text(
+                                        text = stringResource(R.string.action_delete),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                 }
                             }
                         }
+
                         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_extra_large)))
                     }
                 }

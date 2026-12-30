@@ -31,6 +31,10 @@
     <string name="unknown_value">Tidak diketahui</string>
     <string name="logout_button">Keluar</string>
     <string name="menu_section_title">Menu Utama</string>
+    <string name="menu_section_other_access">Akses Lainnya</string>
+    <string name="section_upcoming_fittings">Jadwal Fitting Terdekat</string>
+    <string name="action_see_all">Lihat Semua</string>
+    <string name="empty_upcoming_fittings">Belum ada jadwal fitting terjadwal</string>
 
     <string name="stat_active_orders">Pesanan</string>
     <string name="stat_ready_fitting">Fitting</string>
@@ -140,6 +144,8 @@
     <string name="user_name_label">Nama Lengkap</string>
     <string name="user_email_label">Email</string>
     <string name="user_password_label">Password</string>
+    <string name="confirm_password_label">Konfirmasi Password</string>
+    <string name="error_password_mismatch">Konfirmasi password tidak cocok</string>
     <string name="user_role_label">Role</string>
     <string name="user_delete_confirm_title">Hapus Karyawan</string>
     <string name="user_delete_confirm_message">Apakah Anda yakin ingin menghapus akun karyawan ini?</string>
@@ -162,6 +168,30 @@
     <string name="file_size_format">%d KB</string>
     <string name="table_empty">Tidak ada data tabel</string>
     <string name="detail_title_file">Detail File</string>
+    <string name="action_go_to_orders">Ke Halaman Pesanan</string>
+    <string name="action_import_file">Impor File (.txt/.csv)</string>
+
+    <!-- Profile & Help Screen -->
+    <string name="profile_screen_title">Profil &amp; Bantuan</string>
+    <string name="profile_info_section">Informasi Pengguna</string>
+    <string name="guide_section_title">Panduan Penggunaan PasJahit</string>
+    <string name="guide_step1_title">1. Kelola Pelanggan &amp; Katalog</string>
+    <string name="guide_step1_desc">Tambahkan data pelanggan dan pilih model pakaian dari katalog atelier.</string>
+    <string name="guide_step2_title">2. Catat Pesanan &amp; Ukuran</string>
+    <string name="guide_step2_desc">Masukkan 5 ukuran tubuh (LD, LP, Panggul, Bahu, Panjang) dan tentukan target selesai.</string>
+    <string name="guide_step3_title">3. Penjadwalan Fitting</string>
+    <string name="guide_step3_desc">Atur tanggal dan waktu fitting berurutan (Fitting 1–3) untuk memastikan pakaian pas.</string>
+    <string name="guide_step4_title">4. Ekspor File Lokal</string>
+    <string name="guide_step4_desc">Cetak/ekspor nota pesanan atau rekap ke file .txt/.csv yang tersimpan di memori perangkat.</string>
+    <string name="logout_confirm_title">Konfirmasi Keluar</string>
+    <string name="logout_confirm_message">Apakah Anda yakin ingin keluar dari akun PasJahit?</string>
+
+    <!-- Navigation Bar Items -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_customers">Pelanggan</string>
+    <string name="nav_catalog">Katalog</string>
+    <string name="nav_orders">Pesanan</string>
+    <string name="nav_fitting">Fitting</string>
 
     <!-- Detail Sheets -->
     <string name="detail_title_order">Detail Pesanan</string>
