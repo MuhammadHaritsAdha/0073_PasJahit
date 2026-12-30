@@ -10,4 +10,5 @@ sealed class Screen(val route: String) {
     object Fitting : Screen("fitting")
     object User : Screen("user")
     object SavedFiles : Screen("saved_files")
+    object Profile : Screen("profile")
 }
