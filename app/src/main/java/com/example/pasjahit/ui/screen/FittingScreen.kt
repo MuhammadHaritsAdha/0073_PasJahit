@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -64,7 +65,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.pasjahit.R
+import com.example.pasjahit.data.model.Customer
 import com.example.pasjahit.data.model.Fitting
+import com.example.pasjahit.data.model.GarmentModel
 import com.example.pasjahit.data.model.Order
 import com.example.pasjahit.ui.components.AtelierCard
 import com.example.pasjahit.ui.components.EmptyStateView
@@ -129,6 +132,22 @@ fun formatDisplayDateTime(epochMillis: Long, hour: Int, minute: Int): String {
     return formatter.format(calendar.time)
 }
 
+fun getOrderDisplayName(
+    order: Order,
+    customers: List<Customer>,
+    garmentModels: List<GarmentModel>
+): String {
+    val custName = order.customerName
+        ?: order.customer?.name
+        ?: customers.find { it.id == order.customerId }?.name
+        ?: "Pelanggan"
+    val modName = order.modelName
+        ?: order.garmentModel?.name
+        ?: garmentModels.find { it.id == order.modelId }?.name
+        ?: "Model Pakaian"
+    return "$custName — $modName"
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FittingScreen(
@@ -138,6 +157,8 @@ fun FittingScreen(
 ) {
     val fittings by viewModel.fittings.collectAsState()
     val orders by viewModel.orders.collectAsState()
+    val customers by viewModel.customers.collectAsState()
+    val garmentModels by viewModel.garmentModels.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
     val selectedStatus by viewModel.selectedStatus.collectAsState()
@@ -177,7 +198,8 @@ fun FittingScreen(
                             contentDescription = stringResource(R.string.dialog_ok)
                         )
                     }
-                }
+                },
+                windowInsets = WindowInsets(0.dp)
             )
         },
         floatingActionButton = {
@@ -243,6 +265,8 @@ fun FittingScreen(
                             FittingItemCard(
                                 fitting = fitting,
                                 orders = orders,
+                                customers = customers,
+                                garmentModels = garmentModels,
                                 onClick = { detailFitting = fitting }
                             )
                         }
@@ -258,8 +282,16 @@ fun FittingScreen(
             if (detailFitting != null) {
                 val fit = detailFitting!!
                 val matchedOrder = orders.find { it.id == fit.orderId }
-                val customerName = fit.customerName ?: matchedOrder?.customerName ?: "Pelanggan"
-                val modelName = fit.modelName ?: matchedOrder?.modelName ?: "Model Pakaian"
+                val customerName = fit.customerName
+                    ?: matchedOrder?.customerName
+                    ?: matchedOrder?.customer?.name
+                    ?: customers.find { it.id == matchedOrder?.customerId }?.name
+                    ?: "Pelanggan"
+                val modelName = fit.modelName
+                    ?: matchedOrder?.modelName
+                    ?: matchedOrder?.garmentModel?.name
+                    ?: garmentModels.find { it.id == matchedOrder?.modelId }?.name
+                    ?: "Model Pakaian"
                 val displayDate = convertIsoToDisplay(fit.fittingDate)
 
                 ModalBottomSheet(
@@ -360,6 +392,8 @@ fun FittingScreen(
                 FittingFormDialog(
                     fitting = selectedFitting,
                     orders = orders,
+                    customers = customers,
+                    garmentModels = garmentModels,
                     onDismiss = { viewModel.closeDialog() },
                     onSave = { orderId, fittingDate, status, notes ->
                         viewModel.saveFitting(orderId, fittingDate, status, notes)
@@ -399,11 +433,21 @@ fun FittingScreen(
 fun FittingItemCard(
     fitting: Fitting,
     orders: List<Order>,
+    customers: List<Customer>,
+    garmentModels: List<GarmentModel>,
     onClick: () -> Unit
 ) {
     val matchedOrder = orders.find { it.id == fitting.orderId }
-    val customerName = fitting.customerName ?: matchedOrder?.customerName ?: "Pelanggan"
-    val modelName = fitting.modelName ?: matchedOrder?.modelName ?: "Model Pakaian"
+    val customerName = fitting.customerName
+        ?: matchedOrder?.customerName
+        ?: matchedOrder?.customer?.name
+        ?: customers.find { it.id == matchedOrder?.customerId }?.name
+        ?: "Pelanggan"
+    val modelName = fitting.modelName
+        ?: matchedOrder?.modelName
+        ?: matchedOrder?.garmentModel?.name
+        ?: garmentModels.find { it.id == matchedOrder?.modelId }?.name
+        ?: "Model Pakaian"
     val displayDate = convertIsoToDisplay(fitting.fittingDate)
 
     AtelierCard(
@@ -455,6 +499,8 @@ fun FittingItemCard(
 fun FittingFormDialog(
     fitting: Fitting?,
     orders: List<Order>,
+    customers: List<Customer>,
+    garmentModels: List<GarmentModel>,
     onDismiss: () -> Unit,
     onSave: (String, String, String, String?) -> Unit
 ) {
@@ -482,9 +528,9 @@ fun FittingFormDialog(
 
     val selectedOrderObj = orders.find { it.id == orderId }
     val selectedOrderDisplay = if (selectedOrderObj != null) {
-        "${selectedOrderObj.customerName ?: "Pelanggan"} — ${selectedOrderObj.modelName ?: "Model Pakaian"}"
+        getOrderDisplayName(selectedOrderObj, customers, garmentModels)
     } else {
-        orderId.ifBlank { stringResource(R.string.label_select_order) }
+        stringResource(R.string.label_select_order)
     }
 
     AlertDialog(
@@ -501,10 +547,10 @@ fun FittingFormDialog(
                         onExpandedChange = { expandedOrderDropdown = it }
                     ) {
                         OutlinedTextField(
-                            value = selectedOrderDisplay,
+                            value = if (orderId.isBlank()) "" else selectedOrderDisplay,
                             onValueChange = {},
                             readOnly = true,
-                            label = { Text(stringResource(R.string.fitting_order_label)) },
+                            label = { Text(stringResource(R.string.label_select_order)) },
                             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedOrderDropdown) },
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -521,7 +567,7 @@ fun FittingFormDialog(
                                 )
                             }
                             orders.forEach { ord ->
-                                val nameStr = "${ord.customerName ?: "Pelanggan"} — ${ord.modelName ?: "Model Pakaian"}"
+                                val nameStr = getOrderDisplayName(ord, customers, garmentModels)
                                 DropdownMenuItem(
                                     text = { Text(nameStr) },
                                     onClick = {
@@ -534,7 +580,13 @@ fun FittingFormDialog(
                     }
                 } else {
                     // Edit Mode: Static Read-Only text (No UUID shown)
-                    val readOnlyName = "${selectedOrderObj?.customerName ?: "Pelanggan"} — ${selectedOrderObj?.modelName ?: "Model Pakaian"}"
+                    val readOnlyName = if (selectedOrderObj != null) {
+                        getOrderDisplayName(selectedOrderObj, customers, garmentModels)
+                    } else {
+                        val cName = fitting.customerName ?: "Pelanggan"
+                        val mName = fitting.modelName ?: "Model Pakaian"
+                        "$cName — $mName"
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_extra_small))) {
                         Text(
                             text = stringResource(R.string.label_order_info),

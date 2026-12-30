@@ -2,6 +2,16 @@ package com.example.pasjahit.data.model
 
 import com.google.gson.annotations.SerializedName
 
+data class CustomerNested(
+    @SerializedName("id") val id: String?,
+    @SerializedName("name") val name: String?
+)
+
+data class ModelNested(
+    @SerializedName("id") val id: String?,
+    @SerializedName("name") val name: String?
+)
+
 data class Order(
     @SerializedName("id") val id: String?,
     @SerializedName("user_id", alternate = ["userId"]) val userId: String?,
@@ -17,7 +27,9 @@ data class Order(
     @SerializedName("status") val status: String,
     @SerializedName("notes") val notes: String?,
     @SerializedName("customer_name", alternate = ["customerName"]) val customerName: String?,
-    @SerializedName("model_name", alternate = ["modelName"]) val modelName: String?
+    @SerializedName("model_name", alternate = ["modelName"]) val modelName: String?,
+    @SerializedName("customer") val customer: CustomerNested?,
+    @SerializedName("garment_model", alternate = ["garmentModel", "model"]) val garmentModel: ModelNested?
 )
 
 data class OrderRequest(
