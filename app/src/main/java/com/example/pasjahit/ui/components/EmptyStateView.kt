@@ -3,47 +3,46 @@ package com.example.pasjahit.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Inbox
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.pasjahit.R
 
 @Composable
 fun EmptyStateView(
-    title: String = stringResource(R.string.empty_state_title),
-    buttonText: String = stringResource(R.string.empty_state_button),
-    icon: ImageVector = Icons.Outlined.Inbox,
-    onActionClick: () -> Unit,
+    title: String,
+    buttonText: String? = null,
+    onActionClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(dimensionResource(R.dimen.padding_extra_large)),
+            .fillMaxSize()
+            .padding(dimensionResource(R.dimen.padding_large)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
-            imageVector = icon,
-            contentDescription = title,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-            modifier = Modifier.size(dimensionResource(R.dimen.icon_size_large))
+            imageVector = Icons.Default.FolderOpen,
+            contentDescription = null,
+            modifier = Modifier.size(64.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
         )
 
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_medium)))
@@ -56,16 +55,17 @@ fun EmptyStateView(
             textAlign = TextAlign.Center
         )
 
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_large)))
-
-        Button(
-            onClick = onActionClick,
-            modifier = Modifier.height(dimensionResource(R.dimen.button_height))
-        ) {
-            Text(
-                text = buttonText,
-                fontSize = dimensionResource(R.dimen.text_size_body).value.sp
-            )
+        if (!buttonText.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_medium)))
+            Button(
+                onClick = onActionClick,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
+            ) {
+                Text(text = buttonText)
+            }
         }
     }
 }

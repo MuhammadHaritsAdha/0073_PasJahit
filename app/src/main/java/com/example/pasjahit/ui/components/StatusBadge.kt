@@ -32,6 +32,8 @@ fun StatusBadge(status: String, modifier: Modifier = Modifier) {
         "DIJAHIT" -> Triple(StatusDijahitBg, StatusDijahitText, R.string.status_dijahit)
         "SIAP_FITTING" -> Triple(StatusSiapFittingBg, StatusSiapFittingText, R.string.status_siap_fitting)
         "SELESAI" -> Triple(StatusSelesaiBg, StatusSelesaiText, R.string.status_selesai)
+        "TERJADWAL" -> Triple(StatusSiapFittingBg, StatusSiapFittingText, R.string.status_terjadwal)
+        "DIBATALKAN" -> Triple(StatusAntrianBg, StatusAntrianText, R.string.status_dibatalkan)
         else -> Triple(StatusAntrianBg, StatusAntrianText, R.string.status_antrian)
     }
 
