@@ -144,14 +144,87 @@ Karena dokumen SRS v0.4 telah berstatus final, beberapa penyesuaian teknis yang 
 
 ---
 
-## 5. Arsitektur & Teknologi
+## 5. Struktur File
 
-- **Bahasa**: Kotlin
-- **UI Toolkit**: Jetpack Compose dengan Material 3
-- **Arsitektur**: MVVM (Model-View-ViewModel) + Repository
-- **Navigasi**: Navigation Compose
-- **Network**: Retrofit2 + Gson + OkHttp3 Logging Interceptor & Authenticator
-- **Storage**: DataStore Preferences (Session token) & Local Storage (`context.filesDir/exports`)
-- **Image Loading**: Coil Compose
+```text
+PasJahit/
+├── app/
+│   ├── build.gradle.kts
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── java/com/example/pasjahit/
+│       │   │   ├── MainActivity.kt
+│       │   │   ├── data/
+│       │   │   │   ├── local/
+│       │   │   │   │   ├── LocalFileRepository.kt
+│       │   │   │   │   └── SessionManager.kt
+│       │   │   │   ├── model/
+│       │   │   │   │   ├── AuthModels.kt
+│       │   │   │   │   ├── CustomerModels.kt
+│       │   │   │   │   ├── FittingModels.kt
+│       │   │   │   │   ├── GarmentModelModels.kt
+│       │   │   │   │   ├── LocalFileItem.kt
+│       │   │   │   │   ├── OrderModels.kt
+│       │   │   │   │   └── UserModels.kt
+│       │   │   │   ├── remote/
+│       │   │   │   │   ├── ApiClient.kt
+│       │   │   │   │   ├── ApiService.kt
+│       │   │   │   │   ├── AuthInterceptor.kt
+│       │   │   │   │   └── TokenAuthenticator.kt
+│       │   │   │   └── repository/
+│       │   │   │       ├── AuthRepository.kt
+│       │   │   │       ├── CustomerRepository.kt
+│       │   │   │       ├── FittingRepository.kt
+│       │   │   │       ├── GarmentModelRepository.kt
+│       │   │   │       ├── OrderRepository.kt
+│       │   │   │       └── UserRepository.kt
+│       │   │   └── ui/
+│       │   │       ├── components/
+│       │   │       │   ├── AtelierCard.kt
+│       │   │       │   ├── CommonComponents.kt
+│       │   │       │   ├── EmptyStateView.kt
+│       │   │       │   ├── PasJahitBottomBar.kt
+│       │   │       │   ├── QuickMenuCard.kt
+│       │   │       │   ├── SearchFilterBar.kt
+│       │   │       │   └── StatusBadge.kt
+│       │   │       ├── navigation/
+│       │   │       │   ├── AppNavGraph.kt
+│       │   │       │   └── Screen.kt
+│       │   │       ├── screen/
+│       │   │       │   ├── CatalogScreen.kt
+│       │   │       │   ├── CustomerScreen.kt
+│       │   │       │   ├── FittingScreen.kt
+│       │   │       │   ├── HomeScreen.kt
+│       │   │       │   ├── LoginScreen.kt
+│       │   │       │   ├── OrderScreen.kt
+│       │   │       │   ├── ProfileScreen.kt
+│       │   │       │   ├── RegisterScreen.kt
+│       │   │       │   ├── SavedFilesScreen.kt
+│       │   │       │   └── UserScreen.kt
+│       │   │       ├── theme/
+│       │   │       │   ├── Color.kt
+│       │   │       │   ├── Theme.kt
+│       │   │       │   └── Type.kt
+│       │   │       └── viewmodel/
+│       │   │           ├── AuthViewModel.kt
+│       │   │           ├── CustomerViewModel.kt
+│       │   │           ├── FittingViewModel.kt
+│       │   │           ├── GarmentModelViewModel.kt
+│       │   │           ├── HomeViewModel.kt
+│       │   │           ├── LocalFileViewModel.kt
+│       │   │           ├── OrderViewModel.kt
+│       │   │           └── UserViewModel.kt
+│       │   └── res/
+│       │       └── values/
+│       │           ├── colors.xml
+│       │           ├── dimens.xml
+│       │           ├── strings.xml
+│       │           └── themes.xml
+├── build.gradle.kts
+├── gradle.properties
+├── README.md
+└── settings.gradle.kts
+```
 
 ---
