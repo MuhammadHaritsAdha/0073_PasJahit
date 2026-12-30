@@ -63,6 +63,7 @@ fun HomeScreen(
     onNavigateToOrders: () -> Unit,
     onNavigateToFittings: () -> Unit,
     onNavigateToUsers: () -> Unit,
+    onNavigateToFiles: () -> Unit,
     onLogout: () -> Unit
 ) {
     val name by viewModel.userName.collectAsState()
@@ -109,7 +110,7 @@ fun HomeScreen(
             titleRes = R.string.module_files,
             subtitleRes = R.string.module_files_desc,
             icon = Icons.Default.FolderOpen,
-            onClick = {}
+            onClick = onNavigateToFiles
         )
     ).filter { !it.isAdminOnly || isAdmin }
 
@@ -178,7 +179,7 @@ fun HomeScreen(
                 }
             }
 
-            // Quick Stats Row (Equal Height via IntrinsicSize.Max, 0 placeholder)
+            // Quick Stats Row
             item {
                 Row(
                     modifier = Modifier
@@ -282,7 +283,7 @@ fun HomeScreen(
                 )
             }
 
-            // Quick Menu Grid (2 columns with equal height rows via IntrinsicSize.Max)
+            // Quick Menu Grid
             item {
                 Column(
                     modifier = Modifier.fillMaxWidth(),

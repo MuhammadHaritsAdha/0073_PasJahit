@@ -149,6 +149,20 @@
     <string name="detail_title_user">Detail Karyawan</string>
     <string name="label_current_user">(Anda)</string>
 
+    <!-- Saved Files Screen & Export -->
+    <string name="files_screen_title">File Tersimpan</string>
+    <string name="files_empty_title">Belum ada file tersimpan</string>
+    <string name="files_delete_confirm_title">Hapus File</string>
+    <string name="files_delete_confirm_message">Apakah Anda yakin ingin menghapus file ini dari penyimpanan lokal?</string>
+    <string name="action_export_recap">Ekspor Rekap</string>
+    <string name="action_export_nota">Ekspor Nota</string>
+    <string name="export_txt">Format TXT (.txt)</string>
+    <string name="export_csv">Format CSV (.csv)</string>
+    <string name="export_success_prefix">Berhasil menyimpan: </string>
+    <string name="file_size_format">%d KB</string>
+    <string name="table_empty">Tidak ada data tabel</string>
+    <string name="detail_title_file">Detail File</string>
+
     <!-- Detail Sheets -->
     <string name="detail_title_order">Detail Pesanan</string>
     <string name="detail_title_customer">Detail Pelanggan</string>

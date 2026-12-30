@@ -14,11 +14,13 @@ import com.example.pasjahit.ui.screen.HomeScreen
 import com.example.pasjahit.ui.screen.LoginScreen
 import com.example.pasjahit.ui.screen.OrderScreen
 import com.example.pasjahit.ui.screen.RegisterScreen
+import com.example.pasjahit.ui.screen.SavedFilesScreen
 import com.example.pasjahit.ui.screen.UserScreen
 import com.example.pasjahit.ui.viewmodel.AuthViewModel
 import com.example.pasjahit.ui.viewmodel.CustomerViewModel
 import com.example.pasjahit.ui.viewmodel.FittingViewModel
 import com.example.pasjahit.ui.viewmodel.GarmentModelViewModel
+import com.example.pasjahit.ui.viewmodel.LocalFileViewModel
 import com.example.pasjahit.ui.viewmodel.OrderViewModel
 import com.example.pasjahit.ui.viewmodel.UserViewModel
 
@@ -82,6 +84,9 @@ fun AppNavGraph(viewModel: AuthViewModel) {
                 onNavigateToUsers = {
                     navController.navigate(Screen.User.route)
                 },
+                onNavigateToFiles = {
+                    navController.navigate(Screen.SavedFiles.route)
+                },
                 onLogout = {
                     navController.navigate(Screen.Login.route) {
                         popUpTo(Screen.Home.route) { inclusive = true }
@@ -114,8 +119,10 @@ fun AppNavGraph(viewModel: AuthViewModel) {
 
         composable(Screen.Order.route) {
             val orderViewModel: OrderViewModel = viewModel()
+            val localFileViewModel: LocalFileViewModel = viewModel()
             OrderScreen(
                 viewModel = orderViewModel,
+                localFileViewModel = localFileViewModel,
                 userRole = role,
                 onBack = {
                     navController.popBackStack()
@@ -139,6 +146,16 @@ fun AppNavGraph(viewModel: AuthViewModel) {
             UserScreen(
                 viewModel = userViewModel,
                 currentUserEmail = userEmail,
+                onBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(Screen.SavedFiles.route) {
+            val localFileViewModel: LocalFileViewModel = viewModel()
+            SavedFilesScreen(
+                viewModel = localFileViewModel,
                 onBack = {
                     navController.popBackStack()
                 }
